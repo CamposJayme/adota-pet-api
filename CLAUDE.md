@@ -49,7 +49,7 @@ Regras:
 
 - [x] 0.1 Ferramentas
 - [x] 0.2 Projeto (Spring Web + Actuator), `HealthEndpointTest` passando, publicado no GitHub
-- [ ] 1.1 SQL Server local (próxima): `compose.yaml` com SQL Server; senha em `.env` fora do Git; criar o banco `adotapet` (o container não cria); adicionar Data JPA, MS SQL Server Driver, Flyway (conferir `flyway-sqlserver`) e Validation. Pronto quando o health check mostrar o banco `UP`.
+- [x] 1.1 SQL Server local (próxima): `compose.yaml` com SQL Server; senha em `.env` fora do Git; criar o banco `adotapet` (o container não cria); adicionar Data JPA, MS SQL Server Driver, Flyway (conferir `flyway-sqlserver`) e Validation. Pronto quando o health check mostrar o banco `UP`.
 - [ ] 1.2 `Shelter`: `V1__create_shelter.sql`, entidade, `ShelterStatus`, repository; testes com Testcontainers
 - [ ] 1.3 API de abrigos: CRUD em `/api/v1/shelters`, paginado; 201 com `Location`, 400, 404
 - [ ] 1.4 `GlobalExceptionHandler` com `ProblemDetail`; 409 para e-mail repetido
@@ -59,3 +59,4 @@ Regras:
 
 ## Considerações
 - A cada fase concluída, faça um resumo da fase
+- Sempre quando um comando for executado ou uma revisão for necessário, me pergunte para autorizar
