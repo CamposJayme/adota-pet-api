@@ -1,7 +1,6 @@
 package br.com.jayme.adotapet.shelter;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
 
 import java.time.Instant;
 
@@ -15,7 +14,6 @@ public class Shelter {
     @Column(nullable = false)
     private String name;
 
-    @Email
     @Column(nullable = false)
     private String email;
 
@@ -88,5 +86,13 @@ public class Shelter {
     @Override
     public int hashCode() {
         return Shelter.class.hashCode();
+    }
+
+    public void update(String name, String email, String phone, String city, String state) {
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.city = city;
+        this.state = state;
     }
 }
