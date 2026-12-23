@@ -58,5 +58,5 @@ Regras:
 - [ ] 1.7 Swagger UI
 
 ## Considerações
-- A cada fase concluída, faça um resumo da fase
+- A cada fase concluída, faça um resumo da fase, crie um quiz sobre a fase e após finalização do quiz  abra um novo fork com a fase da tarefa a ser executada;
 - Sempre quando um comando for executado ou uma revisão for necessário, me pergunte para autorizar
