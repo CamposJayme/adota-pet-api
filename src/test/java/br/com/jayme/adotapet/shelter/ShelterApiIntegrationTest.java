@@ -64,6 +64,10 @@ class ShelterApiIntegrationTest {
 
         Shelter found = repository.findById(saved.getId()).orElseThrow();
         assertThat(found.getName()).isEqualTo("ShelterEdit");
+        assertThat(found.getEmail()).isEqualTo("emailedit@email.com");
+        assertThat(found.getPhone()).isEqualTo("55552222247");
+        assertThat(found.getCity()).isEqualTo("Rio de Janeiro");
+        assertThat(found.getState()).isEqualTo("RJ");
     }
 
     @Test
@@ -113,6 +117,13 @@ class ShelterApiIntegrationTest {
 
         Shelter found = repository.findById(second.getId()).orElseThrow();
         assertThat(found.getEmail()).isEqualTo("second@email.com");
+    }
+
+    @Test
+    void shouldReturn400WhenSortFieldDoesNotExist() throws Exception {
+        mockMvc.perform(get("/api/v1/shelters").param("sort", "banana"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Campo de ordenação inválido: banana"));
     }
 
 }
