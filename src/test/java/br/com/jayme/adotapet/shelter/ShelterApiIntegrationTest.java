@@ -83,4 +83,36 @@ class ShelterApiIntegrationTest {
                 .andExpect(jsonPath("$.page.size").value(50));
     }
 
+    @Test
+    void shouldReturn409WhenCreatingWithDuplicateEmail() throws Exception {
+        repository.save(new Shelter("First", "same@email.com", "1234567891012", "São Paulo", "SP"));
+
+        mockMvc.perform(post("/api/v1/shelters")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                {"name": "Second", "email": "same@email.com", "phone": "33334444778", "city": "São Paulo", "state": "SP"} 
+                        """))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("Já existe um abrigo com este e-mail."));
+
+        assertThat(repository.count()).isEqualTo(1);
+    }
+
+    @Test
+    void shouldReturn409WhenUpdatingToDuplicatedEmail() throws Exception {
+        repository.save(new Shelter("First", "first@email.com", "1234567891012", "São Paulo", "SP"));
+        Shelter second = repository.save(new Shelter("Second", "second@email.com", "1234567891012", "São Paulo", "SP"));
+
+        mockMvc.perform(put("/api/v1/shelters/{id}", second.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                {"name": "Second", "email": "first@email.com", "phone": "33334444778", "city": "São Paulo", "state": "SP"}
+                        """))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("Já existe um abrigo com este e-mail."));
+
+        Shelter found = repository.findById(second.getId()).orElseThrow();
+        assertThat(found.getEmail()).isEqualTo("second@email.com");
+    }
+
 }
