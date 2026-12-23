@@ -10,6 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(ShelterController.class)
@@ -26,7 +27,8 @@ class ShelterControllerTest {
         when(service.findById(99L)).thenThrow(new ShelterNotFoundException(99L));
 
         mockMvc.perform(get("/api/v1/shelters/99"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Abrigo não encontrado: 99"));
     }
 
     @Test
@@ -36,7 +38,8 @@ class ShelterControllerTest {
                         .content("""
                                 {"name": "", "email": "shelter@email.com", "phone": "1234567890123", "city": "são paulo", "state": "SP"}
                                 """))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("name"));
 
         verifyNoInteractions(service);
     }
