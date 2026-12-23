@@ -51,7 +51,7 @@ Regras:
 - [x] 0.2 Projeto (Spring Web + Actuator), `HealthEndpointTest` passando, publicado no GitHub
 - [x] 1.1 SQL Server local: `compose.yaml` com SQL Server; senha em `.env` fora do Git; criar o banco `adotapet` (o container não cria); adicionar Data JPA, MS SQL Server Driver, Flyway (conferir `flyway-sqlserver`) e Validation. Pronto quando o health check mostrar o banco `UP`.
 - [x] 1.2 `Shelter`: `V1__create_shelter.sql`, entidade, `ShelterStatus`, repository; testes com Testcontainers
-- [ ] 1.3 API de abrigos: CRUD em `/api/v1/shelters`, paginado; 201 com `Location`, 400, 404
+- [x] 1.3 API de abrigos: CRUD em `/api/v1/shelters`, paginado; 201 com `Location`, 400, 404
 - [ ] 1.4 `GlobalExceptionHandler` com `ProblemDetail`; 409 para e-mail repetido
 - [ ] 1.5 `Pet`: `V2__create_pet.sql`, `Species`, `PetSize`, `PetStatus`; `ManyToOne` lazy
 - [ ] 1.6 API de pets com filtros, limite de página, sem N+1
