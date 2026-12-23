@@ -6,10 +6,25 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record ShelterRequest(
-        @NotBlank @Size(max = 120) String name,
-        @NotBlank @Email @Size(max = 254) String email,
-        @NotBlank @Pattern(regexp = "[0-9]{10,13}", message = "Deve conter apenas números (10 a 13 dígitos).") String phone,
-        @NotBlank @Size(max = 100) String city,
-        @NotBlank @Pattern(regexp = "[A-Z]{2}", message = "Deve conter apenas duas letras maiúsculas.") String state
+        @NotBlank(message = "Campo obrigatório.")
+        @Size(max = 120, message = "Deve conter no máximo {max} caracteres.")
+        String name,
+
+        @NotBlank(message = "Campo obrigatório.")
+        @Email(message = "E-mail inválido.")
+        @Size(max = 254, message = "Deve conter no máximo {max} caracteres.")
+        String email,
+
+        @NotBlank(message = "Campo obrigatório.")
+        @Pattern(regexp = "[0-9]{10,13}", message = "Deve conter apenas números (10 a 13 dígitos).")
+        String phone,
+
+        @NotBlank(message = "Campo obrigatório.")
+        @Size(max = 100, message = "Deve conter no máximo {max} caracteres.")
+        String city,
+
+        @NotBlank(message = "Campo obrigatório.")
+        @Pattern(regexp = "[A-Z]{2}", message = "Deve conter apenas duas letras maiúsculas.")
+        String state
 ) {
 }
