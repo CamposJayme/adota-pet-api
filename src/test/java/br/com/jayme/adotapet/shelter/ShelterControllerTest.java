@@ -43,7 +43,7 @@ class ShelterControllerTest {
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].field").value("name"))
-                .andExpect(jsonPath("$.errors[0].message").value("Campo obrigatório."));;
+                .andExpect(jsonPath("$.errors[0].message").value("Campo obrigatório."));
 
         verifyNoInteractions(service);
     }
