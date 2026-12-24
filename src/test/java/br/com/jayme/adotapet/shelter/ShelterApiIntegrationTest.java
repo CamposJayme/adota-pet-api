@@ -1,6 +1,7 @@
 package br.com.jayme.adotapet.shelter;
 
 import br.com.jayme.adotapet.TestcontainersConfiguration;
+import br.com.jayme.adotapet.pet.PetRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,8 +32,12 @@ class ShelterApiIntegrationTest {
     @Autowired
     private ShelterRepository repository;
 
+    @Autowired
+    private PetRepository petRepository;
+
     @BeforeEach
     void cleanDatabase() {
+        petRepository.deleteAll();
         repository.deleteAll();
     }
 
