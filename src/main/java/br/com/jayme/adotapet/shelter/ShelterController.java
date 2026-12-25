@@ -1,5 +1,7 @@
 package br.com.jayme.adotapet.shelter;
 
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -12,6 +14,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
+@Tag(name = "Abrigos")
 @RequestMapping("/api/v1/shelters")
 public class ShelterController {
 
@@ -32,6 +35,8 @@ public class ShelterController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponse(responseCode = "409", description = "E-mail já cadastrado.")
     public ResponseEntity<ShelterResponse> create(@Valid @RequestBody ShelterRequest request) {
         ShelterResponse response = service.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -42,12 +47,15 @@ public class ShelterController {
     }
 
     @PutMapping("/{id}")
+    @ApiResponse(responseCode = "200", description = "Abrigo atualizado.")
+    @ApiResponse(responseCode = "409", description = "E-mail já cadastrado.")
     public ShelterResponse update(@PathVariable Long id, @Valid @RequestBody ShelterRequest request) {
         return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @ApiResponse(responseCode = "409", description = "O abrigo possui pets cadastrados.")
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }

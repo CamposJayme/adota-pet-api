@@ -55,7 +55,7 @@ Regras:
 - [x] 1.4 `GlobalExceptionHandler` com `ProblemDetail`; 409 para e-mail repetido
 - [x] 1.5 `Pet`: `V2__create_pet.sql`, `Species`, `PetStatus`, `birthDate` (idade calculada na API); `ManyToOne` lazy
 - [x] 1.6 API de pets com filtros, limite de página, sem N+1
-- [ ] 1.7 Swagger UI
+- [x] 1.7 Swagger UI
 
 ## Considerações
 - A cada fase concluída, faça um resumo da fase, crie um quiz sobre a fase e após finalização do quiz  abra um novo fork com a fase da tarefa a ser executada;
