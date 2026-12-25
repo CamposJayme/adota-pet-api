@@ -1,5 +1,7 @@
 package br.com.jayme.adotapet.pet;
 
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -12,6 +14,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
+@Tag(name = "Pets")
 @RequestMapping("/api/v1/pets")
 public class PetController {
 
@@ -32,6 +35,8 @@ public class PetController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponse(responseCode = "404", description = "Abrigo não encontrado.")
     public ResponseEntity<PetResponse> create(@Valid @RequestBody PetCreateRequest request) {
         PetResponse response = service.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
