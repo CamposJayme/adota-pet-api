@@ -15,6 +15,8 @@ public class ShelterService {
 
     private static final String EMAIL_CONSTRAINT = "uk_shelter_email";
 
+    private static final String PET_FOREIGN_KEY = "fk_pet_shelter";
+
     public ShelterService(ShelterRepository repository) {
         this.repository = repository;
     }
@@ -42,7 +44,16 @@ public class ShelterService {
 
     @Transactional
     public void delete(Long id) {
-        repository.delete(getShelter(id));
+        Shelter shelter = getShelter(id);
+        try {
+            repository.delete(shelter);
+            repository.flush();
+        } catch (DataIntegrityViolationException ex) {
+            if (violates(ex, PET_FOREIGN_KEY)) {
+                throw new ShelterHasPetsException(ex);
+            }
+            throw ex;
+        }
     }
 
     private Shelter getShelter(Long id) {
@@ -54,15 +65,16 @@ public class ShelterService {
         try {
             return repository.saveAndFlush(shelter);
         } catch (DataIntegrityViolationException ex) {
-            if (isDuplicatedEmail(ex)) {
+            if (violates(ex, EMAIL_CONSTRAINT)) {
                 throw new ShelterEmailAlreadyExistsException(ex);
             }
             throw ex;
         }
     }
 
-    private boolean isDuplicatedEmail(DataIntegrityViolationException ex) {
-        return ex.getCause() instanceof ConstraintViolationException violation && EMAIL_CONSTRAINT.equalsIgnoreCase(violation.getConstraintName());
+    private boolean violates(DataIntegrityViolationException ex, String constraint) {
+        return ex.getCause() instanceof ConstraintViolationException violation
+                && constraint.equalsIgnoreCase(violation.getConstraintName());
     }
 
 }

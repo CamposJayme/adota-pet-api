@@ -54,7 +54,7 @@ Regras:
 - [x] 1.3 API de abrigos: CRUD em `/api/v1/shelters`, paginado; 201 com `Location`, 400, 404
 - [x] 1.4 `GlobalExceptionHandler` com `ProblemDetail`; 409 para e-mail repetido
 - [x] 1.5 `Pet`: `V2__create_pet.sql`, `Species`, `PetStatus`, `birthDate` (idade calculada na API); `ManyToOne` lazy
-- [ ] 1.6 API de pets com filtros, limite de página, sem N+1
+- [x] 1.6 API de pets com filtros, limite de página, sem N+1
 - [ ] 1.7 Swagger UI
 
 ## Considerações

@@ -90,4 +90,12 @@ public class Pet {
     public int hashCode() {
         return Pet.class.hashCode();
     }
+
+    public void update(String name, Species species, LocalDate birthDate, String description) {
+        this.name = name;
+        this.species = species;
+        this.birthDate = birthDate;
+        this.description = description;
+    }
+
 }
