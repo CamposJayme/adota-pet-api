@@ -86,4 +86,29 @@ class PetControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("Pet não encontrado: 99"));
     }
+
+    @Test
+    void shouldReturn400WhenSpeciesInBodyIsInvalid() throws Exception {
+        mockMvc.perform(post("/api/v1/pets")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                        {"name": "Thor", "species": "BIRD", "shelterId": 1}
+                        """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("species"))
+                .andExpect(jsonPath("$.errors[0].message").value("Valor inválido."));
+
+        verifyNoInteractions(service);
+    }
+
+    @Test
+    void shouldReturn400WhenBodyIsMalFormed() throws Exception {
+        mockMvc.perform(post("/api/v1/pets")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\": "))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Corpo da requisição inválido."));
+
+        verifyNoInteractions(service);
+    }
 }

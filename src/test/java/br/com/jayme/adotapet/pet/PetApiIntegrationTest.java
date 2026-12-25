@@ -190,7 +190,7 @@ class PetApiIntegrationTest {
     }
 
     @Test
-    void shouldListPetsFromSeveralShelterWithSingleQuery() throws Exception {
+    void shouldListPetsFromSeveralSheltersWithSingleQuery() throws Exception {
         savePetsInTwoShelters();
         Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
         statistics.setStatisticsEnabled(true);

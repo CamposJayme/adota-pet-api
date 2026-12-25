@@ -1,7 +1,9 @@
 package br.com.jayme.adotapet.shelter;
 
 import br.com.jayme.adotapet.TestcontainersConfiguration;
+import br.com.jayme.adotapet.pet.Pet;
 import br.com.jayme.adotapet.pet.PetRepository;
+import br.com.jayme.adotapet.pet.Species;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -131,4 +133,16 @@ class ShelterApiIntegrationTest {
                 .andExpect(jsonPath("$.detail").value("Campo de ordenação inválido: banana"));
     }
 
+    @Test
+    void shouldReturn409WhenDeletingShelterWithPets() throws Exception {
+        Shelter saved = repository.save(new Shelter("WithPets", "withpets@email.com", "1234567891012", "São Paulo", "SP"));
+        petRepository.save(new Pet("Thor", Species.DOG, null, null, saved));
+
+        mockMvc.perform(delete("/api/v1/shelters/{id}", saved.getId()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("Não é possível excluir um abrigo que possui pets."));
+
+        assertThat(repository.existsById(saved.getId())).isTrue();
+        assertThat(petRepository.count()).isEqualTo(1);
+    }
 }
