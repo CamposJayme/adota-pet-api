@@ -20,8 +20,8 @@ public class PetService {
         this.shelterRepository = shelterRepository;
     }
 
-    public Page<PetResponse> findAll(Pageable pageable) {
-        return petRepository.findAll(pageable).map(PetResponse::from);
+    public Page<PetResponse> findAll(PetFilter filter, Pageable pageable) {
+        return petRepository.findAll(PetSpecifications.matching(filter), pageable).map(PetResponse::from);
     }
 
     public PetResponse findById(Long id) {

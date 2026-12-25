@@ -5,6 +5,8 @@ import br.com.jayme.adotapet.shelter.Shelter;
 import br.com.jayme.adotapet.shelter.ShelterRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -134,5 +136,59 @@ class PetApiIntegrationTest {
         mockMvc.perform(get("/api/v1/pets").param("sort", "banana"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Campo de ordenação inválido: banana"));
+    }
+
+    @Test
+    void shouldListAllPetsWithoutFilters() throws Exception {
+        savePetsInTwoShelters();
+
+        mockMvc.perform(get("/api/v1/pets"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.totalElements").value(3));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+          "species, DOG, 2",
+          "status, AVAILABLE, 3",
+          "status, ADOPTED, 0",
+          "city, Curitiba, 1",
+          "state, SP, 2"
+    })
+    void shouldFilterPets(String param, String value, int expected) throws Exception {
+        savePetsInTwoShelters();
+
+        mockMvc.perform(get("/api/v1/pets").param(param, value))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.totalElements").value(expected));
+    }
+
+    @Test
+    void shouldCombineFilters() throws Exception {
+        savePetsInTwoShelters();
+
+        mockMvc.perform(get("/api/v1/pets")
+                        .param("shelterId", shelter.getId().toString())
+                        .param("species", "DOG"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].name").value("Thor"));
+    }
+
+    @Test
+    void shouldReturn400WhenFilterValueIsInvalid() throws Exception {
+        mockMvc.perform(get("/api/v1/pets").param("species", "BIRD"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("species"))
+                .andExpect(jsonPath("$.errors[0].message").value("Valor inválido."));
+    }
+
+    private void savePetsInTwoShelters() {
+        Shelter other = shelterRepository.save(
+                new Shelter("Focinho Amigo", "contato@focinho.org", "41999990000", "Curitiba", "PR")
+        );
+        petRepository.save(new Pet("Thor", Species.DOG, null, null, shelter));
+        petRepository.save(new Pet("Mia", Species.CAT, null, null, shelter));
+        petRepository.save(new Pet("Rex", Species.DOG, null, null, other));
     }
 }

@@ -37,7 +37,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             WebRequest request) {
 
         List<InvalidField> errors = ex.getBindingResult().getFieldErrors().stream()
-                .map(error -> new InvalidField(error.getField(), error.getDefaultMessage()))
+                .map(error -> new InvalidField(
+                        error.getField(),
+                        error.isBindingFailure() ? "Valor inválido." : error.getDefaultMessage()))
                 .toList();
 
         ProblemDetail body = ex.getBody();

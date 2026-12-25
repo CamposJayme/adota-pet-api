@@ -22,8 +22,8 @@ public class PetController {
     }
 
     @GetMapping
-    public PagedModel<PetResponse> findAll(@PageableDefault(sort = "id") Pageable pageable) {
-        return new PagedModel<>(service.findAll(pageable));
+    public PagedModel<PetResponse> findAll(PetFilter filter, @PageableDefault(sort = "id") Pageable pageable) {
+        return new PagedModel<>(service.findAll(filter, pageable));
     }
 
     @GetMapping("/{id}")
