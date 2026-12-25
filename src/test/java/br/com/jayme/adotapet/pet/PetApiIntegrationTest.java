@@ -3,6 +3,9 @@ package br.com.jayme.adotapet.pet;
 import br.com.jayme.adotapet.TestcontainersConfiguration;
 import br.com.jayme.adotapet.shelter.Shelter;
 import br.com.jayme.adotapet.shelter.ShelterRepository;
+import jakarta.persistence.EntityManagerFactory;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -36,6 +39,9 @@ class PetApiIntegrationTest {
 
     @Autowired
     private PetRepository petRepository;
+
+    @Autowired
+    private EntityManagerFactory entityManagerFactory;
 
     @Autowired
     private ShelterRepository shelterRepository;
@@ -181,6 +187,21 @@ class PetApiIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].field").value("species"))
                 .andExpect(jsonPath("$.errors[0].message").value("Valor inválido."));
+    }
+
+    @Test
+    void shouldListPetsFromSeveralShelterWithSingleQuery() throws Exception {
+        savePetsInTwoShelters();
+        Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        statistics.setStatisticsEnabled(true);
+        statistics.clear();
+
+        mockMvc.perform(get("/api/v1/pets"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].shelter.name").value("Patas Felizes"))
+                .andExpect(jsonPath("$.content[2].shelter.name").value("Focinho Amigo"));
+
+        assertThat(statistics.getPrepareStatementCount()).isEqualTo(1);
     }
 
     private void savePetsInTwoShelters() {
