@@ -47,8 +47,11 @@ Regras:
 
 ## Onde estamos
 
+Fase 0:
 - [x] 0.1 Ferramentas
 - [x] 0.2 Projeto (Spring Web + Actuator), `HealthEndpointTest` passando, publicado no GitHub
+
+Fase 1:
 - [x] 1.1 SQL Server local: `compose.yaml` com SQL Server; senha em `.env` fora do Git; criar o banco `adotapet` (o container não cria); adicionar Data JPA, MS SQL Server Driver, Flyway (conferir `flyway-sqlserver`) e Validation. Pronto quando o health check mostrar o banco `UP`.
 - [x] 1.2 `Shelter`: `V1__create_shelter.sql`, entidade, `ShelterStatus`, repository; testes com Testcontainers
 - [x] 1.3 API de abrigos: CRUD em `/api/v1/shelters`, paginado; 201 com `Location`, 400, 404
@@ -56,6 +59,13 @@ Regras:
 - [x] 1.5 `Pet`: `V2__create_pet.sql`, `Species`, `PetStatus`, `birthDate` (idade calculada na API); `ManyToOne` lazy
 - [x] 1.6 API de pets com filtros, limite de página, sem N+1
 - [x] 1.7 Swagger UI
+
+Fase 2:
+- [ ] 2.1 CI: GitHub Actions roda todos os testes a cada PR; `master` só aceita merge com o check verde. Pronto quando um PR com teste quebrado ficar bloqueado e, corrigido, for liberado.
+- [ ] 2.2 `Dockerfile`: build em etapas, Java 25, usuário não root, `.dockerignore`. Pronto quando a imagem subir com health check `UP`, sem root e sem o `.env` dentro dela.
+- [ ] 2.3 Aplicação e banco no `compose.yaml`: variáveis de ambiente, espera pelo banco saudável, criação automática do `adotapet`. Pronto quando `docker compose up` funcionar com volume vazio, sem passo manual.
+- [ ] 2.4 Imagem no GHCR: publicada após o merge, com tag do commit e `latest`. Pronto quando a imagem baixada do GHCR rodar na máquina local.
+- [ ] 2.5 README: o que é, como rodar, como testar, selo do CI. Pronto quando alguém subir o projeto seguindo só o README.
 
 ## Considerações
 - A cada fase concluída, faça um resumo da fase, crie um quiz sobre a fase e após finalização do quiz  abra um novo fork com a fase da tarefa a ser executada;
