@@ -35,3 +35,4 @@ build/
 ### Local ###
 .env
 mvn25.cmd
+apostilas/
