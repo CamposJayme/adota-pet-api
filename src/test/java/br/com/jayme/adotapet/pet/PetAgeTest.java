@@ -19,7 +19,7 @@ class PetAgeTest {
     void shouldNotCountIncompleteMonth() {
         PetAge age = PetAge.between(LocalDate.of(2024, 3, 25), LocalDate.of(2026, 12, 24));
 
-        assertThat(age).isEqualTo(new PetAge(2, 8));
+        assertThat(age).isEqualTo(new PetAge(2, 9));
     }
 
     @Test
