@@ -1,0 +1,25 @@
+# Segredos
+.env
+.env.*
+
+# Git e CI
+.git
+.github
+.gitignore
+.gitattributes
+
+# Resultado do build local
+target
+
+# IDEs
+.idea
+.vscode
+**/*.iml
+
+# Não faz parte da aplicação
+apostilas
+docs
+*.md
+compose.yaml
+mvn25.cmd
+mvnw.cmd
