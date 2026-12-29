@@ -1,18 +1,31 @@
 services:
+  app:
+    build: .
+    image: adota-pet-api:local
+    pull_policy: build
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://sqlserver:1433;databaseName=adotapet;encrypt=true;trustServerCertificate=true"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?defina no arquivo .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: adotapet-sqlserver
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
-      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?defina no arquivo .env}
+      MSSQL_DB: adotapet
     ports:
       - "14330:1433"
     volumes:
       - sqlserver-data:/var/opt/mssql
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 
-      \"${MSSQL_SA_PASSWORD}\" -C -Q 'SELECT 1' || exit 1"]
+      test: SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -d adotapet -Q "SELECT 1" || exit 1
       interval: 10s
       timeout: 5s
       retries: 10
