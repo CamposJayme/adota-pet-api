@@ -64,7 +64,7 @@ Fase 2:
 - [x] 2.1 CI: GitHub Actions roda todos os testes a cada PR; `master` só aceita merge com o check verde. Pronto quando um PR com teste quebrado ficar bloqueado e, corrigido, for liberado.
 - [x] 2.2 `Dockerfile`: build em etapas, Java 25, usuário não root, `.dockerignore`. Pronto quando a imagem subir com health check `UP`, sem root e sem o `.env` dentro dela.
 - [x] 2.3 Aplicação e banco no `compose.yaml`: variáveis de ambiente, espera pelo banco saudável, criação automática do `adotapet`. Pronto quando `docker compose up` funcionar com volume vazio, sem passo manual.
-- [ ] 2.4 Imagem no GHCR: publicada após o merge, com tag do commit e `latest`. Pronto quando a imagem baixada do GHCR rodar na máquina local.
+- [x] 2.4 Imagem no GHCR: publicada após o merge, com tag do commit e `latest`. Pronto quando a imagem baixada do GHCR rodar na máquina local.
 - [ ] 2.5 README: o que é, como rodar, como testar, selo do CI. Pronto quando alguém subir o projeto seguindo só o README.
 
 ## Considerações
