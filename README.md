@@ -104,4 +104,3 @@ A cada merge na `master`, o CI publica a imagem da aplicação no [GitHub Contai
 
 - [Fase 1: cadastro de abrigos e pets](docs/fase-1/documentacao.md)
 - [Fase 2: container e CI](docs/fase-2/documentacao.md)
-- 
